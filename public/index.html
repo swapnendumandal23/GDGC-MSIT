@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDGC MSIT — Build. Learn. Ship.</title>
+  <meta name="description" content="Google Developer Groups on Campus, MSIT — a community of builders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo"><span class="brackets"><i class="b">&lt;</i><i class="r">/</i><i
+          class="y">&gt;</i></span> GDGC <b>MSIT</b></a>
+    <nav id="links">
+      <a href="#about">About</a><a href="#domains">Domains</a><a href="#events">Events</a>
+      <a href="#achievements">Impact</a><a href="#team">Team</a><a href="#voices">Voices</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+      <span id="authArea"><button class="btn small" data-open-auth>Join us</button></span>
+      <button id="menuBtn" class="icon-btn menu" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob y3"></div>
+      <div class="hero-text">
+        <p class="tag reveal">Google Developer Groups on Campus · MSIT</p>
+        <h1 class="reveal">We <span class="grad">build</span>.<br>We <span class="grad2">learn</span>.<br>We <span
+            class="grad3">ship</span>.</h1>
+        <p class="lead reveal">A community of curious students turning ideas into products — one workshop, hackathon and
+          late-night commit at a time.</p>
+        <div class="cta reveal">
+          <button class="btn" data-open-auth>Join as a member →</button>
+          <a class="btn ghost" href="#about">Explore the community</a>
+        </div>
+      </div>
+      <div class="code-card reveal" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <pre><code><span class="c">// welcome to GDGC MSIT</span>
+<span class="k">const</span> community = {
+  name: <span class="s">"GDGC MSIT"</span>,
+  mission: <span class="s">"build with Google tech"</span>,
+  members: <span class="n" id="typed">0</span>,
+  open: <span class="k">true</span>
+};
+
+community.<span class="f">join</span>(<span class="s">"you"</span>);<span class="cursor">▍</span></code></pre>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="track">
+        <span>Web Dev</span><span>App Dev</span><span>AI / ML</span><span>Cloud</span><span>UI / UX</span><span>Open
+          Source</span><span>DSA</span><span>Hackathons</span>
+        <span>Web Dev</span><span>App Dev</span><span>AI / ML</span><span>Cloud</span><span>UI / UX</span><span>Open
+          Source</span><span>DSA</span><span>Hackathons</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap two">
+        <div class="reveal">
+          <p class="eyebrow">// about us</p>
+          <h2>A campus community powered by Google technologies</h2>
+          <p>GDGC MSIT is the student-run chapter of Google Developer Groups on Campus at Meghnad Saha Institute of
+            Technology, Kolkata. We organise workshops, study jams, hackathons and talks so every student — beginner or
+            pro — has a place to grow.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal"><span class="ico b">⌘</span>
+            <h3>Learn</h3>
+            <p>Hands-on sessions from basics to advanced.</p>
+          </div>
+          <div class="pillar reveal"><span class="ico r">⚡</span>
+            <h3>Build</h3>
+            <p>Real projects, real teams, real deadlines.</p>
+          </div>
+          <div class="pillar reveal"><span class="ico y">✦</span>
+            <h3>Share</h3>
+            <p>Talks, mentorship and open knowledge.</p>
+          </div>
+          <div class="pillar reveal"><span class="ico g">❖</span>
+            <h3>Connect</h3>
+            <p>Meet peers, mentors and industry folks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section id="domains" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow reveal">// domains</p>
+        <h2 class="reveal">Pick your path</h2>
+        <div class="grid cards">
+          <article class="card reveal" style="--c:var(--blue)">
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JS, React, Firebase and modern web with Chrome tooling.</p>
+          </article>
+          <article class="card reveal" style="--c:var(--green)">
+            <h3>App Development</h3>
+            <p>Android, Flutter and Kotlin — ship apps people actually install.</p>
+          </article>
+          <article class="card reveal" style="--c:var(--red)">
+            <h3>AI / ML</h3>
+            <p>Gemini, TensorFlow and practical machine learning projects.</p>
+          </article>
+          <article class="card reveal" style="--c:var(--yellow)">
+            <h3>Cloud</h3>
+            <p>Google Cloud fundamentals, deployment and scalable backends.</p>
+          </article>
+          <article class="card reveal" style="--c:var(--blue)">
+            <h3>UI / UX Design</h3>
+            <p>Figma, design systems and user-first thinking.</p>
+          </article>
+          <article class="card reveal" style="--c:var(--green)">
+            <h3>Competitive Programming</h3>
+            <p>DSA, contests and interview preparation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="wrap">
+        <p class="eyebrow reveal">// events & activities</p>
+        <h2 class="reveal">What we do</h2>
+        <div class="timeline">
+          <div class="t-item reveal"><span class="t-dot"></span><small>Placeholder date</small>
+            <h3>Info Session</h3>
+            <p>Add a real GDGC MSIT event: description, photos, attendance.</p>
+          </div>
+          <div class="t-item reveal"><span class="t-dot"></span><small>Placeholder date</small>
+            <h3>Google Cloud Study Jam</h3>
+            <p>Add a real GDGC MSIT event: description, photos, attendance.</p>
+          </div>
+          <div class="t-item reveal"><span class="t-dot"></span><small>Placeholder date</small>
+            <h3>Hackathon</h3>
+            <p>Add a real GDGC MSIT event: description, photos, attendance.</p>
+          </div>
+          <div class="t-item reveal"><span class="t-dot"></span><small>Placeholder date</small>
+            <h3>Tech Talk</h3>
+            <p>Add a real GDGC MSIT event: description, photos, attendance.</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <div class="shot reveal">Event photo 1</div>
+          <div class="shot reveal">Event photo 2</div>
+          <div class="shot reveal">Event photo 3</div>
+          <div class="shot reveal">Event photo 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow reveal">// impact</p>
+        <h2 class="reveal">Numbers that matter</h2>
+        <div class="stats">
+          <div class="stat reveal"><b data-count="500">0</b><span>Community members*</span></div>
+          <div class="stat reveal"><b data-count="30">0</b><span>Events hosted*</span></div>
+          <div class="stat reveal"><b data-count="15">0</b><span>Projects built*</span></div>
+          <div class="stat reveal"><b data-count="6">0</b><span>Domains*</span></div>
+        </div>
+        <p class="note">*Placeholder numbers — replace with real GDGC MSIT figures.</p>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section">
+      <div class="wrap">
+        <p class="eyebrow reveal">// team</p>
+        <h2 class="reveal">The people behind it</h2>
+        <div class="grid team">
+          <div class="member reveal">
+            <div class="avatar">LD</div>
+            <h3>Lead Name</h3>
+            <p>GDGC Lead</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar">CL</div>
+            <h3>Co-Lead Name</h3>
+            <p>Co-Lead</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar">TL</div>
+            <h3>Tech Lead Name</h3>
+            <p>Tech Lead</p>
+          </div>
+          <div class="member reveal">
+            <div class="avatar">DL</div>
+            <h3>Design Lead Name</h3>
+            <p>Design Lead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="voices" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow reveal">// voices</p>
+        <h2 class="reveal">What members say</h2>
+        <div class="grid cards">
+          <blockquote class="card quote reveal">"Replace with a real member testimonial."<footer>— Member name, Year
+            </footer>
+          </blockquote>
+          <blockquote class="card quote reveal">"Replace with a real member testimonial."<footer>— Member name, Year
+            </footer>
+          </blockquote>
+          <blockquote class="card quote reveal">"Replace with a real member testimonial."<footer>— Member name, Year
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN CTA -->
+    <section class="section join">
+      <div class="wrap center reveal">
+        <h2>Ready to build with us?</h2>
+        <p>Create your member account in under a minute.</p>
+        <button class="btn light" data-open-auth>Join GDGC MSIT</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot">
+      <div><a href="#home" class="logo"><span class="brackets"><i class="b">&lt;</i><i class="r">/</i><i
+              class="y">&gt;</i></span> GDGC <b>MSIT</b></a>
+        <p>Google Developer Groups on Campus, Meghnad Saha Institute of Technology.</p>
+      </div>
+      <div class="flinks">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 GDGC MSIT. Built with ♥ by the community.</p>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Member access">
+      <button class="close" id="closeAuth" aria-label="Close">✕</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="register">Join as member</button>
+        <button class="tab" data-tab="login">Log in</button>
+      </div>
+
+      <form id="registerForm" class="form">
+        <div class="row"><label>Full name<input name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+        </div>
+        <div class="row"><label>Password (min 8)<input type="password" name="password" minlength="8" required></label>
+          <label>Phone<input name="phone" inputmode="tel"></label>
+        </div>
+        <div class="row"><label>Enrollment no.<input name="enrollment"></label>
+          <label>Branch<select name="branch">
+              <option>CSE</option>
+              <option>IT</option>
+              <option>ECE</option>
+              <option>EE</option>
+              <option>ME</option>
+              <option>Other</option>
+            </select></label>
+        </div>
+        <div class="row"><label>Year<select name="year">
+              <option>1st</option>
+              <option>2nd</option>
+              <option>3rd</option>
+              <option>4th</option>
+            </select></label>
+          <label>Domain of interest<select name="domain">
+              <option>Web Development</option>
+              <option>App Development</option>
+              <option>AI / ML</option>
+              <option>Cloud</option>
+              <option>UI / UX</option>
+              <option>Competitive Programming</option>
+            </select></label>
+        </div>
+        <label>Why do you want to join?<textarea name="reason" rows="2"></textarea></label>
+        <p class="err" id="regErr"></p>
+        <button class="btn full" type="submit">Create account</button>
+      </form>
+
+      <form id="loginForm" class="form" hidden>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <p class="err" id="logErr"></p>
+        <button class="btn full" type="submit">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>

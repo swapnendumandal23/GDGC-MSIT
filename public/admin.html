@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDGC MSIT — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+<style>
+body{padding:90px 20px 40px}
+.panel{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.panel h1{font-size:1.8rem;margin:0 0 16px}
+.dash{max-width:1200px;margin:auto}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar h1{font-size:2rem;margin:0}.count{color:var(--muted)}
+.bar input{max-width:260px}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td.reason{white-space:normal;min-width:200px;color:var(--muted)}
+th{background:var(--bg2);font-family:'Space Grotesk';position:sticky;top:0}
+tr:hover td{background:var(--bg2)}
+</style>
+</head>
+<body>
+<header class="nav scrolled">
+  <a href="index.html" class="logo"><span class="brackets"><i class="b">&lt;</i><i class="r">/</i><i class="y">&gt;</i></span> GDGC <b>Admin</b></a>
+  <div class="nav-actions"><button id="themeBtn" class="icon-btn">◐</button><a class="btn small ghost" href="index.html">← Site</a><button id="out" class="btn small" hidden>Log out</button></div>
+</header>
+
+<div class="panel" id="loginPanel" hidden>
+  <h1>Admin login</h1>
+  <form class="form" id="adminForm">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <p class="err" id="err"></p>
+    <button class="btn full">Log in</button>
+  </form>
+</div>
+
+<div class="dash" id="dash" hidden>
+  <div class="bar">
+    <div><h1>Registered members</h1><span class="count" id="count"></span></div>
+    <div style="display:flex;gap:10px"><input id="q" placeholder="Search name, email, branch…"><button class="btn small" id="csv">Export CSV</button></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Enrollment</th><th>Branch</th><th>Year</th><th>Phone</th><th>Domain</th><th>Reason</th><th>Registered</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let members = [];
+$('#themeBtn').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function load() {
+  const r = await fetch('/api/admin/members');
+  if (!r.ok) { $('#loginPanel').hidden = false; $('#dash').hidden = true; $('#out').hidden = true; return; }
+  members = await r.json();
+  $('#loginPanel').hidden = true; $('#dash').hidden = false; $('#out').hidden = false;
+  render(members);
+}
+function render(list) {
+  $('#count').textContent = `${list.length} of ${members.length} members`;
+  $('#rows').innerHTML = list.map((m, i) => `<tr><td>${list.length - i}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.enrollment)}</td><td>${esc(m.branch)}</td><td>${esc(m.year)}</td><td>${esc(m.phone)}</td><td>${esc(m.domain)}</td><td class="reason">${esc(m.reason)}</td><td>${esc(m.created_at)}</td></tr>`).join('')
+    || '<tr><td colspan="10">No members yet.</td></tr>';
+}
+$('#q').oninput = e => { const q = e.target.value.toLowerCase(); render(members.filter(m => Object.values(m).join(' ').toLowerCase().includes(q))); };
+$('#adminForm').onsubmit = async e => {
+  e.preventDefault(); $('#err').textContent = '';
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(e.target))) });
+  const d = await r.json(); r.ok ? load() : $('#err').textContent = d.error;
+};
+$('#out').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); load(); };
+$('#csv').onclick = () => {
+  const cols = ['name','email','enrollment','branch','year','phone','domain','reason','created_at'];
+  const csv = [cols.join(','), ...members.map(m => cols.map(c => `"${String(m[c] ?? '').replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'gdgc-members.csv'; a.click();
+};
+load();
+</script>
+</body>
+</html>

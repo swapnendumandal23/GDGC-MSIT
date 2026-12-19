@@ -13,9 +13,10 @@ body{padding:90px 20px 40px}
 .dash{max-width:1200px;margin:auto}
 .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
 .bar h1{font-size:2rem;margin:0}.count{color:var(--muted)}
-.bar input{width:100%;max-width:260px}
-.bar-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-@media(max-width:560px){.bar-actions{width:100%}.bar input{max-width:none;flex:1 1 180px}}
+.bar input{width:240px;max-width:100%}
+.bar-actions{display:flex;gap:10px;flex-wrap:nowrap;align-items:center}
+.bar-actions .btn{white-space:nowrap;flex-shrink:0}
+@media(max-width:560px){.bar-actions{width:100%;flex-wrap:wrap}.bar input{width:auto;flex:1 1 180px}}
 .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -56,6 +57,11 @@ const $ = s => document.querySelector(s);
 let members = [];
 $('#themeBtn').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = s => {
+  if (!s) return '';
+  const d = new Date(typeof s === 'string' && !s.includes('T') ? s.replace(' ', 'T') + 'Z' : s);
+  return isNaN(d) ? String(s) : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+};
 
 async function load() {
   const r = await fetch('/api/admin/members');
@@ -66,7 +72,7 @@ async function load() {
 }
 function render(list) {
   $('#count').textContent = `${list.length} of ${members.length} members`;
-  $('#rows').innerHTML = list.map((m, i) => `<tr><td>${list.length - i}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.enrollment)}</td><td>${esc(m.branch)}</td><td>${esc(m.year)}</td><td>${esc(m.phone)}</td><td>${esc(m.domain)}</td><td class="reason">${esc(m.reason)}</td><td>${esc(m.created_at)}</td></tr>`).join('')
+  $('#rows').innerHTML = list.map((m, i) => `<tr><td>${list.length - i}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.enrollment)}</td><td>${esc(m.branch)}</td><td>${esc(m.year)}</td><td>${esc(m.phone)}</td><td>${esc(m.domain)}</td><td class="reason">${esc(m.reason)}</td><td>${esc(fmtDate(m.created_at))}</td></tr>`).join('')
     || '<tr><td colspan="10">No members yet.</td></tr>';
 }
 $('#q').oninput = e => { const q = e.target.value.toLowerCase(); render(members.filter(m => Object.values(m).join(' ').toLowerCase().includes(q))); };
@@ -78,7 +84,7 @@ $('#adminForm').onsubmit = async e => {
 $('#out').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); load(); };
 $('#csv').onclick = () => {
   const cols = ['name','email','enrollment','branch','year','phone','domain','reason','created_at'];
-  const csv = [cols.join(','), ...members.map(m => cols.map(c => `"${String(m[c] ?? '').replace(/"/g,'""')}"`).join(','))].join('\n');
+  const csv = [cols.join(','), ...members.map(m => cols.map(c => `"${String((c === 'created_at' ? fmtDate(m[c]) : m[c]) ?? '').replace(/"/g,'""')}"`).join(','))].join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'gdgc-members.csv'; a.click();
 };
 load();

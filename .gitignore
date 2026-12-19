@@ -1,0 +1,5 @@
+node_modules/
+gdgc.db
+.env
+.env.*
+.vercel
